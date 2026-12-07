@@ -1,25 +1,7 @@
 {
-  "updatedAt": "2026-12-04T06:21:32.307Z",
-  "nextStorageNumber": 52,
+  "updatedAt": "2026-12-07T17:34:08.595Z",
+  "nextStorageNumber": 53,
   "entries": [
-    {
-      "kind": "products",
-      "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_030_04.11.2026_14-17.csv",
-      "generatedAt": "2026-11-04T13:17:40.562Z",
-      "storageNumber": 30
-    },
-    {
-      "kind": "products",
-      "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_031_05.11.2026_14-29.csv",
-      "generatedAt": "2026-11-05T13:29:53.036Z",
-      "storageNumber": 31
-    },
-    {
-      "kind": "products",
-      "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_032_06.11.2026_14-14.csv",
-      "generatedAt": "2026-11-06T13:14:29.229Z",
-      "storageNumber": 32
-    },
     {
       "kind": "products",
       "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_033_09.11.2026_15-21.csv",
@@ -133,8 +115,14 @@
       "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_051_04.12.2026_07-21.csv",
       "generatedAt": "2026-12-04T06:21:32.307Z",
       "storageNumber": 51
+    },
+    {
+      "kind": "products",
+      "filename": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_052_07.12.2026_18-34.csv",
+      "generatedAt": "2026-12-07T17:34:08.595Z",
+      "storageNumber": 52
     }
   ],
-  "latestProducts": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_051_04.12.2026_07-21.csv",
+  "latestProducts": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_052_07.12.2026_18-34.csv",
   "latestServices": "salon_Ulica Stjepana i Antuna Radića 49 Sisak_U-01_002_27.09.2026_13-32.csv"
 }
