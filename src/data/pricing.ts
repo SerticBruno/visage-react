@@ -15,6 +15,8 @@ export interface PricingItem {
   isPackage?: boolean;
   isRecommended?: boolean; // New field for recommended tag
   isNew?: boolean; // New field for "Novo" tag
+  /** Price is a posebni oblik prodaje (akcija/sniženje) – shown as DA in the digitalni cjenik. */
+  isOnSale?: boolean;
   packageDetails?: string;
 }
 
@@ -649,7 +651,7 @@ export const pricingData: PricingItem[] = [
     packageDetails: "10 tretmana"
   },
   {
-    id: "exo-face",
+    id: "exo-face-mesoject",
     title: "Exo Face",
     description: "Jedan tretman lica egzosomima",
     price: "150 EUR",

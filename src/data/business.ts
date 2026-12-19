@@ -6,6 +6,8 @@ const BASE_URL = 'https://visagestudio.hr';
 
 export const businessData = {
   name: 'VISAGE Studio',
+  /** OIB of the company (d.o.o.) – required in digitalni cjenik file names. */
+  oib: '89642044123',
   description:
     'VISAGE Studio je estetski studio u centru Siska, certificirani predstavnik TOSKANI. Pružamo profesionalne usluge estetske medicine: mezoterapija, Dermapen 4, skin boosteri, PRP, Plasmage, botox i kozmetički tretmani.',
   url: BASE_URL,

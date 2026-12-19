@@ -6,6 +6,7 @@ import { FaTimes, FaLeaf, FaTag, FaFire, FaShieldAlt, FaStar, FaBox } from 'reac
 import Image from 'next/image';
 import { Product } from '@/data/products';
 import AnchorPriceDisplay from '@/components/ui/AnchorPriceDisplay';
+import { PRODUCT_ANCHOR_DATE } from '@/lib/anchorPrice';
 
 interface ProductModalProps {
   isOpen: boolean;
@@ -206,7 +207,7 @@ export default function ProductModal({ isOpen, onClose, product, onProductChange
                          )}
                          <AnchorPriceDisplay
                            anchorPrice={currentProduct.anchorPrice}
-                           anchorDate={currentProduct.anchorDate}
+                           anchorDate={currentProduct.anchorDate ?? PRODUCT_ANCHOR_DATE}
                            size="sm"
                            className="mt-1 text-center"
                          />
@@ -296,7 +297,7 @@ export default function ProductModal({ isOpen, onClose, product, onProductChange
                           )}
                           <AnchorPriceDisplay
                             anchorPrice={currentProduct.anchorPrice}
-                            anchorDate={currentProduct.anchorDate}
+                            anchorDate={currentProduct.anchorDate ?? PRODUCT_ANCHOR_DATE}
                             size="sm"
                             className="mt-0.5"
                           />

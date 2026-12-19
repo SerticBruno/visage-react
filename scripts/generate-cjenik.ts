@@ -1,8 +1,13 @@
 /**
- * Generates machine-readable price lists (CSV) into public/cjenici/.
+ * Generates the digitalni cjenik (CSV) into public/cjenici/.
+ *
+ * Pravilnik o načinu objave cjenika proizvoda (NN 132/2026): a new cjenik is published
+ * only when it changes (by 11:00 on the day of the change), and the replaced one stays
+ * available for 15 days. So a kind is written only when its CSV content differs from
+ * the current one; otherwise nothing happens.
  *
  * Usage:
- *   npx tsx scripts/generate-cjenik.ts [--type=products|services|all]
+ *   npx tsx scripts/generate-cjenik.ts [--type=products|services|all] [--force]
  */
 import fs from 'fs';
 import path from 'path';
@@ -11,6 +16,7 @@ import { products } from '../src/data/products';
 import { pricingData } from '../src/data/pricing';
 import { comboPackages } from '../src/data/comboPackages';
 import {
+  ARCHIVE_DAYS_AFTER_REPLACEMENT,
   buildCjenikFilename,
   buildProductsCsv,
   buildServicesCsv,
@@ -23,7 +29,15 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'public', 'cjenici');
 const MANIFEST_PATH = path.join(OUT_DIR, 'index.json');
-const ARCHIVE_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Stable "always current" copies, linked from /cjenici. */
+const STABLE_NAME: Record<CjenikKind, string> = {
+  products: 'proizvodi.csv',
+  services: 'usluge.csv',
+};
+
+const FORCE = process.argv.includes('--force');
 
 function parseTypeArg(): CjenikKind | 'all' {
   const arg = process.argv.find((a) => a.startsWith('--type='));
@@ -42,13 +56,30 @@ function readManifest(): CjenikManifest {
   }
 }
 
-function pruneOldEntries(manifest: CjenikManifest, now: Date): CjenikManifest {
-  const cutoff = now.getTime() - ARCHIVE_DAYS * 24 * 60 * 60 * 1000;
+function buildContent(kind: CjenikKind): string {
+  return kind === 'products' ? buildProductsCsv(products) : buildServicesCsv(pricingData, comboPackages);
+}
+
+function currentContent(kind: CjenikKind): string | null {
+  const p = path.join(OUT_DIR, STABLE_NAME[kind]);
+  return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+}
+
+/**
+ * Keep the current cjenik of each kind, and any older one until 15 days after it was
+ * replaced (= the generatedAt of the next entry of the same kind).
+ */
+function pruneArchive(manifest: CjenikManifest, now: Date): CjenikManifest {
+  const cutoff = now.getTime() - ARCHIVE_DAYS_AFTER_REPLACEMENT * DAY_MS;
+  const byTime = [...manifest.entries].sort((a, b) => a.generatedAt.localeCompare(b.generatedAt));
   const kept: CjenikManifestEntry[] = [];
 
-  for (const entry of manifest.entries) {
-    const t = Date.parse(entry.generatedAt);
-    if (Number.isNaN(t) || t >= cutoff) {
+  for (const entry of byTime) {
+    const replacement = byTime.find(
+      (e) => e.kind === entry.kind && e.generatedAt > entry.generatedAt
+    );
+    const replacedAt = replacement ? Date.parse(replacement.generatedAt) : NaN;
+    if (Number.isNaN(replacedAt) || replacedAt >= cutoff) {
       kept.push(entry);
     } else {
       const filePath = path.join(OUT_DIR, entry.filename);
@@ -59,21 +90,17 @@ function pruneOldEntries(manifest: CjenikManifest, now: Date): CjenikManifest {
   return { ...manifest, entries: kept };
 }
 
-function writeStableCopy(kind: CjenikKind, content: string) {
-  const stable = kind === 'products' ? 'proizvodi.csv' : 'usluge.csv';
-  fs.writeFileSync(path.join(OUT_DIR, stable), content, 'utf8');
-}
-
-function generate(kind: CjenikKind, manifest: CjenikManifest, now: Date): CjenikManifest {
+function generate(
+  kind: CjenikKind,
+  content: string,
+  manifest: CjenikManifest,
+  now: Date
+): CjenikManifest {
   const storageNumber = manifest.nextStorageNumber;
-  const filename = buildCjenikFilename(storageNumber, now);
-  const content =
-    kind === 'products'
-      ? buildProductsCsv(products)
-      : buildServicesCsv(pricingData, comboPackages);
+  const filename = buildCjenikFilename(kind, storageNumber, now);
 
   fs.writeFileSync(path.join(OUT_DIR, filename), content, 'utf8');
-  writeStableCopy(kind, content);
+  fs.writeFileSync(path.join(OUT_DIR, STABLE_NAME[kind]), content, 'utf8');
 
   const entry: CjenikManifestEntry = {
     kind,
@@ -81,7 +108,6 @@ function generate(kind: CjenikKind, manifest: CjenikManifest, now: Date): Cjenik
     generatedAt: now.toISOString(),
     storageNumber,
   };
-
   const latestKey = kind === 'products' ? 'latestProducts' : 'latestServices';
 
   return {
@@ -98,21 +124,30 @@ function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   const now = new Date();
-  let manifest = pruneOldEntries(readManifest(), now);
+  const kinds: CjenikKind[] = type === 'all' ? ['products', 'services'] : [type];
 
-  if (type === 'products' || type === 'all') {
-    manifest = generate('products', manifest, now);
-    console.log(`Wrote products CSV: ${manifest.latestProducts}`);
-  }
-  if (type === 'services' || type === 'all') {
-    // Slight offset so services filename timestamp differs when both run
-    const servicesNow = type === 'all' ? new Date(now.getTime() + 60_000) : now;
-    manifest = generate('services', manifest, servicesNow);
-    console.log(`Wrote services CSV: ${manifest.latestServices}`);
-  }
+  const changed = kinds
+    .map((kind) => ({ kind, content: buildContent(kind) }))
+    .filter(({ kind, content }) => {
+      const same = currentContent(kind) === content;
+      if (same && !FORCE) console.log(`${kind}: unchanged, nothing to publish.`);
+      return FORCE || !same;
+    });
+
+  const before = readManifest();
+  let manifest = pruneArchive(before, now);
+
+  changed.forEach(({ kind, content }, i) => {
+    // Distinct timestamps when both kinds are written in one run
+    const at = new Date(now.getTime() + i * 60_000);
+    manifest = generate(kind, content, manifest, at);
+    console.log(`${kind}: published ${manifest[kind === 'products' ? 'latestProducts' : 'latestServices']}`);
+  });
+
+  if (changed.length === 0 && manifest.entries.length === before.entries.length) return;
 
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n', 'utf8');
-  console.log(`Manifest updated (${manifest.entries.length} entries in archive window).`);
+  console.log(`Manifest updated (${manifest.entries.length} files in archive).`);
 }
 
 main();

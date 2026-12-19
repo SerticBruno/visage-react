@@ -1,5 +1,10 @@
-/** Default Croatian anchor (sidrena) price reference date. */
+/**
+ * Bazna cijena reference dates – Pravilnik o isticanju bazne cijene proizvoda (NN 132/2026, čl. 3):
+ *  - usluge and "ostala roba": price on 10.9.2026 (or the day first offered, if later)
+ *  - kozmetika (and food, drinks, cleaning, toiletries, household): price on 2.5.2025
+ */
 export const DEFAULT_ANCHOR_DATE = '2026-09-10';
+export const PRODUCT_ANCHOR_DATE = '2025-05-02';
 
 /**
  * Format anchor date for display (Ministry recommendation: date only, no "sidrena").

@@ -8,7 +8,7 @@ import { createEmptyManifest } from '@/lib/cjenikExport';
 export const metadata: Metadata = {
   title: 'Digitalni cjenici | VISAGE Studio Sisak',
   description:
-    'Strojno čitljivi cjenici proizvoda i usluga VISAGE Studija u CSV formatu, uključujući arhivu zadnjih 30 dana.',
+    'Strojno čitljivi cjenici robe i usluga VISAGE Studija u CSV formatu, s arhivom zamijenjenih cjenika.',
   alternates: {
     canonical: 'https://visagestudio.hr/cjenici',
   },
@@ -56,8 +56,11 @@ export default function CjeniciPage() {
       <div className="mx-auto max-w-3xl px-4 py-16 sm:py-24">
         <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">Digitalni cjenici</h1>
         <p className="mt-4 text-slate-600 leading-relaxed">
-          Strojno čitljivi cjenici proizvoda i usluga u CSV formatu, u skladu s Odlukom o objavi
-          cjenika. Datoteke su javno dostupne za automatsko preuzimanje. Arhiva se čuva 30 dana.
+          Strojno čitljivi cjenici robe i usluga u CSV formatu (UTF-8, stupci odvojeni znakom
+          „;”), u skladu s Pravilnikom o načinu objave cjenika proizvoda (NN 132/2026). Datoteke
+          su javno dostupne za automatsko preuzimanje. Izmijenjeni cjenik objavljuje se na dan
+          izmjene, a zamijenjeni cjenici ostaju dostupni u arhivi najmanje 15 dana. Bazna cijena
+          za kozmetiku odnosi se na 2.5.2025., a za usluge na 10.9.2026.
         </p>
 
         <section className="mt-10 space-y-4">
@@ -68,7 +71,7 @@ export default function CjeniciPage() {
                 href="/cjenici/proizvodi.csv"
                 className="text-slate-800 underline underline-offset-2 hover:text-slate-600"
               >
-                Cjenik proizvoda (CSV)
+                Cjenik robe (CSV)
               </a>
               <span className="ml-2 text-sm text-slate-500">/cjenici/proizvodi.csv</span>
             </li>
@@ -85,7 +88,7 @@ export default function CjeniciPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Arhiva proizvoda</h2>
+          <h2 className="text-xl font-semibold text-slate-900 mb-4">Arhiva cjenika robe</h2>
           {products.length === 0 ? (
             <p className="text-slate-500 text-sm">Još nema arhiviranih cjenika proizvoda.</p>
           ) : (
@@ -106,7 +109,7 @@ export default function CjeniciPage() {
         </section>
 
         <section className="mt-10">
-          <h2 className="text-xl font-semibold text-slate-900 mb-4">Arhiva usluga</h2>
+          <h2 className="text-xl font-semibold text-slate-900 mb-4">Arhiva cjenika usluga</h2>
           {services.length === 0 ? (
             <p className="text-slate-500 text-sm">Još nema arhiviranih cjenika usluga.</p>
           ) : (

@@ -10,6 +10,7 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import ProductModal from '@/components/ui/ProductModal';
 import AnchorPriceDisplay from '@/components/ui/AnchorPriceDisplay';
+import { PRODUCT_ANCHOR_DATE } from '@/lib/anchorPrice';
 import NewsletterCTASection from '@/components/sections/NewsletterCTASection';
 
 function KatalogContent() {
@@ -791,7 +792,7 @@ function KatalogContent() {
                           )}
                           <AnchorPriceDisplay
                             anchorPrice={product.anchorPrice}
-                            anchorDate={product.anchorDate}
+                            anchorDate={product.anchorDate ?? PRODUCT_ANCHOR_DATE}
                             size="sm"
                             className="mt-0.5"
                           />
