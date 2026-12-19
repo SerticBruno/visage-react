@@ -1,0 +1,61 @@
+NAZIV ROBE;ŠIFRA ROBE;MARKA ROBE;NETO KOLIČINA;JEDINICA MJERE;MALOPRODAJNA CIJENA (EUR);POSEBNI OBLIK PRODAJE (DA/NE);CIJENA ZA JEDINICU MJERE (EUR/l, EUR/kg);BARKOD;EAN BARKOD;BAZNA CIJENA (EUR)
+Energizing Cleanser;1;TOSKANI;200;ml;40.00;NE;200.00;;;40.00
+Purifying Cleanser;2;TOSKANI;200;ml;40.00;NE;200.00;;;40.00
+Bamboo Hydratonic;3;TOSKANI;200;ml;30.00;NE;150.00;;;30.00
+Nutritive Scrub;4;TOSKANI;200;ml;45.00;NE;225.00;;;45.00
+Purifying Scrub;5;TOSKANI;200;ml;45.00;NE;225.00;;;45.00
+Total Recovery Cream;6;TOSKANI;50;ml;55.00;NE;1100.00;;;55.00
+Total Recovery Gel;7;TOSKANI;50;ml;37.00;NE;740.00;;;37.00
+Radiance Daily Cream SPF30+;8;TOSKANI;50;ml;60.00;NE;1200.00;;;60.00
+Antiaging Eye Contour;9;TOSKANI;15;ml;45.00;NE;3000.00;;;45.00
+Radiance Eye Contour;10;TOSKANI;15;ml;65.00;NE;4333.33;;;65.00
+Radiance Ultimate Mesoserum;11;TOSKANI;30;ml;77.00;NE;2566.67;;;77.00
+Purifying Intensive Serum;12;TOSKANI;15;ml;42.00;NE;2800.00;;;42.00
+Purifying Cream;13;TOSKANI;50;ml;58.00;NE;1160.00;;;58.00
+Skin Architect Mesoserum;14;TOSKANI;30;ml;78.00;NE;2600.00;;;78.00
+Skin Architect krema;15;TOSKANI;50;ml;68.00;NE;1360.00;;;68.00
+Night Reverse Advanced Serum;16;TOSKANI;30;ml;85.00;NE;2833.33;;;85.00
+Glacier Pro Age Serum;17;TOSKANI;30;ml;70.00;NE;2333.33;;;70.00
+Glacier Pro Age Cream;18;TOSKANI;50;ml;65.00;NE;1300.00;;;65.00
+Retin Pro Age Serum;19;TOSKANI;30;ml;75.00;NE;2500.00;;;75.00
+Retin Pro Age Cream;20;TOSKANI;50;ml;70.00;NE;1400.00;;;70.00
+Unique Pro Age Serum;21;TOSKANI;30;ml;75.00;NE;2500.00;;;75.00
+Unique Pro Age krema;22;TOSKANI;50;ml;70.00;NE;1400.00;;;70.00
+Anti Hair-Loss Lotion;23;TOSKANI;100;ml;36.00;NE;360.00;;;36.00
+DensiHair Boost Capsules;24;TOSKANI;30;kapsula;37.00;NE;1.23;;;37.00
+Night Reverse Intensive Cream & Mask;25;TOSKANI;50;ml;75.00;NE;1500.00;;;75.00
+Anti-ageing + HA Ampule;26;TOSKANI;30;ml;52.00;NE;1733.33;;;52.00
+Radiance Ampule;27;TOSKANI;30;ml;52.00;NE;1733.33;;;52.00
+Sensitive Skin Ampule;28;TOSKANI;30;ml;52.00;NE;1733.33;;;52.00
+Purifying Ampule;29;TOSKANI;30;ml;52.00;NE;1733.33;;;52.00
+Lipo Proteoglycans Ampule;30;TOSKANI;30;ml;52.00;NE;1733.33;;;52.00
+Sun Shiel-D fluid;31;TOSKANI;50;ml;36.00;NE;720.00;;;36.00
+Sun Shiel-d Tonirani Fluid SPF50+;32;TOSKANI;50;ml;39.00;NE;780.00;;;39.00
+Sun Shiel-D Body & Facial Sprej SPF50+;33;TOSKANI;200;ml;42.00;NE;210.00;;;42.00
+Vitaflash Ampule;34;TOSKANI;30;ml;30.00;NE;1000.00;;;30.00
+Profhilo Haenkenium;35;Profhilo;50;ml;54.00;NE;1080.00;;;54.00
+Cleansing Gel with Salicylic Acid;36;Circadia;118;ml;34.00;NE;288.14;;;34.00
+Micro-Exfoliating Honey Cleanser;37;Circadia;236;ml;55.00;NE;233.05;;;55.00
+Vitamin Veil Cleanser;38;Circadia;236;ml;55.00;NE;233.05;;;55.00
+Lipid Replacing Cleansing Gel;39;Circadia;236;ml;55.00;NE;233.05;;;55.00
+Amandola Milk Cleanser;40;Circadia;236;ml;55.00;NE;233.05;;;55.00
+Vitamin C Reversal Serum;41;Circadia;15;ml;89.00;NE;5933.33;;;89.00
+Licorice & Bearberry Brightening Mist;42;Circadia;118;ml;47.00;NE;398.31;;;47.00
+Bright White Serum;43;Circadia;15;ml;77.00;NE;5133.33;;;77.00
+White Veil Brightener;44;Circadia;59;ml;101.00;NE;1711.86;;;101.00
+Light Day Sunscreen Broad Spectrum SPF37;45;Circadia;59;ml;69.00;NE;1169.49;;;69.00
+Serum 71;46;Circadia;15;ml;89.00;NE;5933.33;;;89.00
+Nighttime Repair;47;Circadia;59;ml;93.00;NE;1576.27;;;93.00
+Nighttime Repair Plus;48;Circadia;59;ml;116.00;NE;1966.10;;;116.00
+MeriStem serum;49;Circadia;15;ml;62.00;NE;4133.33;;;62.00
+Phito-Pep 1.6;50;Circadia;59;ml;85.00;NE;1440.68;;;85.00
+Revita-Cyte Complex;51;Circadia;59;ml;153.00;NE;2593.22;;;153.00
+Cyto-Comm;52;Circadia;15;ml;69.00;NE;4600.00;;;69.00
+Myo-Cyte Plus;53;Circadia;15;ml;220.00;NE;14666.67;;;220.00
+Post Peel Balm;54;Circadia;59;ml;77.00;NE;1305.08;;;77.00
+Chrono-Calm;55;Circadia;15;ml;69.00;NE;4600.00;;;69.00
+Tranquili-Cream;56;Circadia;15;ml;69.00;NE;4600.00;;;69.00
+Aloe & Calendula Calming Mist;57;Circadia;118;ml;38.00;NE;322.03;;;38.00
+Rose-Ease Relief Cream;58;Circadia;50;g;85.00;NE;1700.00;;;85.00
+Emergency Eye Lift;emergency-eye-lift;Circadia;15;ml;69.00;NE;4600.00;;;69.00
+Full Circle Eye Repair;full-circle-eye-repair;Circadia;30;ml;154.00;NE;5133.33;;;154.00
